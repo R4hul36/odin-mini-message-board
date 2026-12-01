@@ -1,25 +1,26 @@
 const {Router} = require('express')
 const router = Router();
+const messages = require('../models/messages.js')
 
+// const messages = [
+//     {
+//       text: "Hi there!",
+//       user: "Amando",
+//       added: new Date(),
+//       messageId: crypto.randomUUID()
+//     },
+//     {
+//       text: "Hello World!",
+//       user: "Charles",
+//       added: new Date(),
+//       messageId: crypto.randomUUID()
+//     }
+// ];
 
-const messages = [
-    {
-      text: "Hi there!",
-      user: "Amando",
-      added: new Date(),
-      messageId: crypto.randomUUID()
-    },
-    {
-      text: "Hello World!",
-      user: "Charles",
-      added: new Date(),
-      messageId: crypto.randomUUID()
-    }
-];
-
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
+    const msgs = await messages()
     console.log('first response')
-    res.render('index', {title: 'Mini Message Board', messages})
+    res.render('index', {title: 'Mini Message Board', msgs})
 })
 
 router.get('/new', (req, res) => {
