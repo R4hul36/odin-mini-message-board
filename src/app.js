@@ -3,7 +3,7 @@ const path = require('path')
 const indexRouter = require('./routes/index.js')
 
 const app = express()
-app.set('view engine', 'ejs')
+app.set('view engine', 'ejs') 
 app.set('views', './src/views');
 const PORT = 3000
 
