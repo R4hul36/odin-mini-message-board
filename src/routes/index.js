@@ -27,9 +27,10 @@ router.get('/new', (req, res) => {
     res.render('form', {title: 'Mini Message Board'})
 })
 
-router.get('/message/:id', (req, res) => {
+router.get('/message/:id', async (req, res) => {
   const id = req.params.id
-  let message = messages.filter(message => message.messageId === id)[0]
+  const messages = await getMessages()
+  let message = messages.filter(message => message.id === id)[0]
   console.log(id)
   console.log(messages)
   console.log(message)
