@@ -1,6 +1,6 @@
 const {Router} = require('express')
 const router = Router();
-const messages = require('../models/messages.js')
+const {getMessages, addMessage} = require('../models/messages.js')
 
 // const messages = [
 //     {
@@ -18,13 +18,13 @@ const messages = require('../models/messages.js')
 // ];
 
 router.get('/', async (req, res) => {
-    const msgs = await messages()
+    const messages = await getMessages()
     console.log('first response')
-    res.render('index', {title: 'Mini Message Board', msgs})
+    res.render('index', {title: 'Mini Message Board', messages})
 })
 
 router.get('/new', (req, res) => {
-    res.render('form', {title: 'Mini Message Board', messages})
+    res.render('form', {title: 'Mini Message Board'})
 })
 
 router.get('/message/:id', (req, res) => {
@@ -36,10 +36,10 @@ router.get('/message/:id', (req, res) => {
   res.render('message', {title: 'Mini Message Board', message})
 })
 
-router.post('/new', (req, res) => {
+router.post('/new', async (req, res) => {
   console.log(req.body)
   const {messageUser, messageText} = req.body
-  messages.push({ text: messageText, user: messageUser, added: new Date(), messageId: crypto.randomUUID() });
+  await addMessage({ id: crypto.randomUUID(), username: messageUser, text: messageText, added: new Date() })
   res.redirect('/')
 
 })

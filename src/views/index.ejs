@@ -14,7 +14,7 @@
                 <a href="/new" class="new-btn">+ New</a>
         </div>
         <main class="message-container">
-            <% msgs.forEach(message => { %>
+            <% messages.forEach(message => { %>
                 <article>
                     <p><%=message.text%></p>
                     <p class="user-info"><%=message.username%> <span>.</span> <%= message.added.toLocaleString('en-US', {
