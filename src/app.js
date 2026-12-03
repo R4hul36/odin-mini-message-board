@@ -25,6 +25,6 @@ app.listen(process.env.PORT || 3000, '0.0.0.0', (err) => {
     if(err) {
         throw err
     }
-    console.log(`listening on port ${PORT}`)
+    console.log(`listening on port ${process.env.PORT || 3000}`)
 })
 
