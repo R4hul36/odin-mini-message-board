@@ -5,7 +5,6 @@ const indexRouter = require('./routes/index.js')
 const app = express()
 app.set('view engine', 'ejs') 
 app.set('views', './src/views');
-const PORT = 3000
 
 app.use(express.static(path.join(__dirname, 'public')))
 
@@ -17,7 +16,12 @@ app.use((req,res,next) => {
     res.status(404).render('404', {title:'Page not Found'})
 })
 
-app.listen(PORT, (err) => {
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send(err);
+});
+
+app.listen(process.env.PORT || 3000, '0.0.0.0', (err) => {
     if(err) {
         throw err
     }
